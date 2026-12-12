@@ -1,0 +1,9 @@
+{
+ "site_url": "https://andy-lab-tools.pages.dev",
+ "repo": "andyailab00-jpg/andy-lab-tools",
+ "live": false,
+ "allowed_external_links": [
+  "https://coconala.com/services/4520675"
+ ],
+ "note": "live が false の間は、朝の点検も Workers も公開サイトの応答を見ない（公開前に Issue が出ないように）"
+}

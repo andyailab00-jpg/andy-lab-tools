@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src https://cloudflareinsights.com; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>引き継ぎタスク表（未決・期限の管理つき）｜会議メモ整理ツール｜Andy Lab</title>
+<meta name="description" content="担当が替わるときに、やりかけの仕事と「まだ決まっていないこと」を同じ表で渡す型です。状態が「未決」の行には、決める人と決める期限を必ず入れます。">
+<link rel="canonical" href="https://andy-lab-tools.pages.dev/templates/handover.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="会議メモ整理ツール｜Andy Lab">
+<meta property="og:title" content="引き継ぎタスク表（未決・期限の管理つき）｜会議メモ整理ツール｜Andy Lab">
+<meta property="og:description" content="担当が替わるときに、やりかけの仕事と「まだ決まっていないこと」を同じ表で渡す型です。状態が「未決」の行には、決める人と決める期限を必ず入れます。">
+<meta property="og:url" content="https://andy-lab-tools.pages.dev/templates/handover.html">
+<meta property="og:image" content="https://andy-lab-tools.pages.dev/assets/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html">会議メモ整理ツール</a>
+<nav aria-label="サイト内"><a href="../index.html#tool">ツール</a><a href="../index.html#templates">テンプレ</a><a href="../about.html">このサイトについて</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumb"><a href="../index.html">トップ</a> ＞ <a href="../index.html#templates">テンプレ</a> ＞ 引き継ぎタスク表（未決・期限の管理つき）</p>
+<h1>引き継ぎタスク表（未決・期限の管理つき）</h1>
+<p class="lead">担当が替わるときに、やりかけの仕事と「まだ決まっていないこと」を同じ表で渡す型です。状態が「未決」の行には、決める人と決める期限を必ず入れます。</p>
+<div class="row-buttons">
+<button type="button" class="btn-primary" data-copy="md-source">Markdown でコピー</button>
+<a class="btn-secondary" href="handover.md" download>Markdown で保存</a>
+<a class="btn-secondary" href="handover.csv" download>CSV で保存（Excel 用）</a>
+</div>
+<p id="copy-status" class="status" role="status" aria-live="polite"></p>
+<h2>見出しの欄</h2>
+<div class="table-scroll"><table class="meta-table"><tbody><tr><th scope="row">引き継ぐ業務</th><td></td></tr><tr><th scope="row">前の担当</th><td></td></tr><tr><th scope="row">次の担当</th><td></td></tr><tr><th scope="row">引き継ぎ日</th><td></td></tr></tbody></table></div>
+<h2>表（記入例は架空）</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">No</th><th scope="col">タスク</th><th scope="col">前の担当</th><th scope="col">次の担当</th><th scope="col">期限</th><th scope="col">状態</th><th scope="col">未決の内容</th><th scope="col">決める人</th><th scope="col">決める期限</th><th scope="col">資料の場所</th></tr></thead><tbody><tr><td>1</td><td>取引先A社へ打ち合わせ日程の候補を送る</td><td>田中</td><td>鈴木</td><td>来週火曜</td><td>進行中</td><td></td><td></td><td></td><td>共有フォルダ/営業/A社</td></tr><tr><td>2</td><td>請求の締め日を月末から20日に変えるか決める</td><td>田中</td><td>鈴木</td><td>今月25日</td><td>未決</td><td>変えるかどうか</td><td>経理の山本</td><td>今月25日</td><td>議事録 11/28</td></tr><tr><td>3</td><td>締め日が決まったら、取引先へ変更を連絡する</td><td>田中</td><td>鈴木</td><td>（未定）</td><td>未着手</td><td>No.2 が決まるまで連絡の期限を決められない</td><td></td><td></td><td></td></tr><tr><td>4</td><td>新人向けの手順書を作る</td><td>（未定）</td><td>（未定）</td><td>（未定）</td><td>未決</td><td>誰が作るか決まっていない</td><td>部長</td><td>今週金曜</td><td></td></tr></tbody></table></div>
+<h2>書き方の注意</h2>
+<ul><li>記入例は架空です（実在の会社・人・数字ではありません）。</li><li>状態は「未着手・進行中・完了・未決」の4つだけにします。</li><li>担当や期限が空の行は、空のまま渡さず「（未定）」と書き、未決の欄に理由を書きます。</li></ul>
+<pre id="md-source" class="md-source" hidden># 引き継ぎタスク表（未決・期限の管理つき）
+
+担当が替わるときに、やりかけの仕事と「まだ決まっていないこと」を同じ表で渡す型です。状態が「未決」の行には、決める人と決める期限を必ず入れます。
+
+- 引き継ぐ業務：
+- 前の担当：
+- 次の担当：
+- 引き継ぎ日：
+
+| No | タスク | 前の担当 | 次の担当 | 期限 | 状態 | 未決の内容 | 決める人 | 決める期限 | 資料の場所 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 取引先A社へ打ち合わせ日程の候補を送る | 田中 | 鈴木 | 来週火曜 | 進行中 |  |  |  | 共有フォルダ/営業/A社 |
+| 2 | 請求の締め日を月末から20日に変えるか決める | 田中 | 鈴木 | 今月25日 | 未決 | 変えるかどうか | 経理の山本 | 今月25日 | 議事録 11/28 |
+| 3 | 締め日が決まったら、取引先へ変更を連絡する | 田中 | 鈴木 | （未定） | 未着手 | No.2 が決まるまで連絡の期限を決められない |  |  |  |
+| 4 | 新人向けの手順書を作る | （未定） | （未定） | （未定） | 未決 | 誰が作るか決まっていない | 部長 | 今週金曜 |  |
+
+## 書き方の注意
+- 記入例は架空です（実在の会社・人・数字ではありません）。
+- 状態は「未着手・進行中・完了・未決」の4つだけにします。
+- 担当や期限が空の行は、空のまま渡さず「（未定）」と書き、未決の欄に理由を書きます。
+
+出典: https://andy-lab-tools.pages.dev/templates/handover.html（2026-12-08 版）
+</pre>
+<aside class="next"><h2 class="h3">メモから自動で表を作るなら</h2>
+<p><a href="../index.html#tool">会議メモ整理ツール</a>にメモを貼ると、この表の元になる「やること・担当・期限・未決」の候補を1文ずつ取り出せます。</p></aside>
+<h2>ほかのテンプレ</h2><ul><li><a href="manual.html">業務マニュアル 標準型</a></li><li><a href="qa-checklist.html">納品前の2段検品チェックリスト</a></li></ul>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>入力した文章はこのブラウザの中だけで処理し、サーバーや外部の AI には送りません。入力データと Cookie は使いません。匿名のアクセス集計（Cloudflare Web Analytics）のみ行います。</p>
+<p><a href="../about.html">このサイトについて・運営者</a>　最終更新 2026-12-08</p>
+</div></footer>
+<script src="../assets/template.js" defer></script>
+</body>
+</html>

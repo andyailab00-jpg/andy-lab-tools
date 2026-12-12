@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://andy-lab-tools.pages.dev/sitemap.xml

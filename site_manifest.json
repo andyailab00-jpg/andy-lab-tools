@@ -1,0 +1,10 @@
+{
+ "site_sha256": "f9478df1df04a244d74fb952656be9275d06a7f77ed6387978053dc963931d6e",
+ "pages": {
+  "about.html": "ddbb8753284b398ce6b0d6a20a7068e78c0d2f16736fbba5ea4f645e3d443570",
+  "index.html": "2f9b3cd6846db4bc824eb18bfa415c2143a19502f11f7452bc6d0c0f0cf0d732",
+  "templates/handover.html": "8348830e70c819406c3968f554bb3b9d42cca4f0fb58ea07cafca03a8f817b4c",
+  "templates/manual.html": "0da7ff501d9ea9f3c8e927a40490fd1b136082fb184e7bb8872a5732c05d660f",
+  "templates/qa-checklist.html": "3a78bbedda8650328513059fe84ae9824a46a3e1fd22cca82398b3033d859dc3"
+ }
+}

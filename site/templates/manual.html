@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src https://cloudflareinsights.com; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>業務マニュアル 標準型｜会議メモ整理ツール｜Andy Lab</title>
+<meta name="description" content="手順ごとに「担当」と「できたと分かる状態」を1行で書く型です。元メモの何行目から作ったかを残すので、あとで原文と照らし合わせられます。">
+<link rel="canonical" href="https://andy-lab-tools.pages.dev/templates/manual.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="会議メモ整理ツール｜Andy Lab">
+<meta property="og:title" content="業務マニュアル 標準型｜会議メモ整理ツール｜Andy Lab">
+<meta property="og:description" content="手順ごとに「担当」と「できたと分かる状態」を1行で書く型です。元メモの何行目から作ったかを残すので、あとで原文と照らし合わせられます。">
+<meta property="og:url" content="https://andy-lab-tools.pages.dev/templates/manual.html">
+<meta property="og:image" content="https://andy-lab-tools.pages.dev/assets/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html">会議メモ整理ツール</a>
+<nav aria-label="サイト内"><a href="../index.html#tool">ツール</a><a href="../index.html#templates">テンプレ</a><a href="../about.html">このサイトについて</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumb"><a href="../index.html">トップ</a> ＞ <a href="../index.html#templates">テンプレ</a> ＞ 業務マニュアル 標準型</p>
+<h1>業務マニュアル 標準型</h1>
+<p class="lead">手順ごとに「担当」と「できたと分かる状態」を1行で書く型です。元メモの何行目から作ったかを残すので、あとで原文と照らし合わせられます。</p>
+<div class="row-buttons">
+<button type="button" class="btn-primary" data-copy="md-source">Markdown でコピー</button>
+<a class="btn-secondary" href="manual.md" download>Markdown で保存</a>
+<a class="btn-secondary" href="manual.csv" download>CSV で保存（Excel 用）</a>
+</div>
+<p id="copy-status" class="status" role="status" aria-live="polite"></p>
+<h2>見出しの欄</h2>
+<div class="table-scroll"><table class="meta-table"><tbody><tr><th scope="row">業務名</th><td></td></tr><tr><th scope="row">目的（この業務が終わると何ができるか）</th><td></td></tr><tr><th scope="row">対象者</th><td></td></tr><tr><th scope="row">最終更新日</th><td></td></tr><tr><th scope="row">更新した人</th><td></td></tr></tbody></table></div>
+<h2>表（記入例は架空）</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">No</th><th scope="col">手順</th><th scope="col">担当</th><th scope="col">確認点（できたと分かる状態）</th><th scope="col">元メモの行</th><th scope="col">注意・例外</th></tr></thead><tbody><tr><td>1</td><td>見積書のひな形を開く</td><td>佐藤</td><td>今月の版のひな形が開いている</td><td>1</td><td></td></tr><tr><td>2</td><td>ひな形の単価を今月の単価表と照らし合わせる</td><td>佐藤</td><td>単価が単価表と全行一致している</td><td>1</td><td>単価表が古いときは経理に確認</td></tr><tr><td>3</td><td>直したひな形を共有フォルダの「見積」に保存する</td><td>佐藤</td><td>ファイル名が「見積_年月」になっている</td><td>1</td><td>古い版は消さずに「旧」へ移す</td></tr><tr><td>4</td><td>取引先へ送る前に、もう1人が金額と宛名を読む</td><td>田中</td><td>読んだ人の名前が記録欄にある</td><td>4</td><td>急ぎでも省かない</td></tr></tbody></table></div>
+<h2>書き方の注意</h2>
+<ul><li>記入例は架空です（実在の会社・人・数字ではありません）。</li><li>手順は1行に1つの動作だけ書きます。「確認して送る」は2行に分けます。</li><li>「元メモの行」が空の手順は、メモに無いことを足していないか確かめます。</li></ul>
+<pre id="md-source" class="md-source" hidden># 業務マニュアル 標準型
+
+手順ごとに「担当」と「できたと分かる状態」を1行で書く型です。元メモの何行目から作ったかを残すので、あとで原文と照らし合わせられます。
+
+- 業務名：
+- 目的（この業務が終わると何ができるか）：
+- 対象者：
+- 最終更新日：
+- 更新した人：
+
+| No | 手順 | 担当 | 確認点（できたと分かる状態） | 元メモの行 | 注意・例外 |
+|---|---|---|---|---|---|
+| 1 | 見積書のひな形を開く | 佐藤 | 今月の版のひな形が開いている | 1 |  |
+| 2 | ひな形の単価を今月の単価表と照らし合わせる | 佐藤 | 単価が単価表と全行一致している | 1 | 単価表が古いときは経理に確認 |
+| 3 | 直したひな形を共有フォルダの「見積」に保存する | 佐藤 | ファイル名が「見積_年月」になっている | 1 | 古い版は消さずに「旧」へ移す |
+| 4 | 取引先へ送る前に、もう1人が金額と宛名を読む | 田中 | 読んだ人の名前が記録欄にある | 4 | 急ぎでも省かない |
+
+## 書き方の注意
+- 記入例は架空です（実在の会社・人・数字ではありません）。
+- 手順は1行に1つの動作だけ書きます。「確認して送る」は2行に分けます。
+- 「元メモの行」が空の手順は、メモに無いことを足していないか確かめます。
+
+出典: https://andy-lab-tools.pages.dev/templates/manual.html（2026-12-08 版）
+</pre>
+<aside class="next"><h2 class="h3">メモから自動で表を作るなら</h2>
+<p><a href="../index.html#tool">会議メモ整理ツール</a>にメモを貼ると、この表の元になる「やること・担当・期限・未決」の候補を1文ずつ取り出せます。</p></aside>
+<h2>ほかのテンプレ</h2><ul><li><a href="handover.html">引き継ぎタスク表（未決・期限の管理つき）</a></li><li><a href="qa-checklist.html">納品前の2段検品チェックリスト</a></li></ul>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>入力した文章はこのブラウザの中だけで処理し、サーバーや外部の AI には送りません。入力データと Cookie は使いません。匿名のアクセス集計（Cloudflare Web Analytics）のみ行います。</p>
+<p><a href="../about.html">このサイトについて・運営者</a>　最終更新 2026-12-08</p>
+</div></footer>
+<script src="../assets/template.js" defer></script>
+</body>
+</html>

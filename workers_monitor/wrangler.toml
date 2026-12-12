@@ -1,0 +1,17 @@
+# Cloudflare Workers（無料枠）の見張り。公開の URL は作らない（Cron だけで動く）。
+# 鍵は書かない: `npx wrangler secret put GITHUB_TOKEN`（Fine-grained token・このリポジトリだけ・Actions: Read / Issues: Read and write）
+name = "andy-lab-monitor"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[triggers]
+# 毎朝 JST 08:30（UTC 23:30）。GitHub Actions の朝の点検（JST 07:00）の後
+crons = ["30 23 * * *"]
+
+[vars]
+SITE_URL = "https://andy-lab-tools.pages.dev"
+GITHUB_REPO = "andyailab00-jpg/andy-lab-tools"
+WORKFLOW_FILE = "site_check_and_brief.yml"
+MAX_AGE_HOURS = "26"
+LIVE = "false"

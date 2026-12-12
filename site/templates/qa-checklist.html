@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src https://cloudflareinsights.com; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>納品前の2段検品チェックリスト｜会議メモ整理ツール｜Andy Lab</title>
+<meta name="description" content="1段目で元メモと1行ずつ照らし合わせ、2段目で会議にいなかった人が手順書だけで作業できるかを試します。どちらかで1つでも「いいえ」があれば直してから渡します。">
+<link rel="canonical" href="https://andy-lab-tools.pages.dev/templates/qa-checklist.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="会議メモ整理ツール｜Andy Lab">
+<meta property="og:title" content="納品前の2段検品チェックリスト｜会議メモ整理ツール｜Andy Lab">
+<meta property="og:description" content="1段目で元メモと1行ずつ照らし合わせ、2段目で会議にいなかった人が手順書だけで作業できるかを試します。どちらかで1つでも「いいえ」があれば直してから渡します。">
+<meta property="og:url" content="https://andy-lab-tools.pages.dev/templates/qa-checklist.html">
+<meta property="og:image" content="https://andy-lab-tools.pages.dev/assets/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html">会議メモ整理ツール</a>
+<nav aria-label="サイト内"><a href="../index.html#tool">ツール</a><a href="../index.html#templates">テンプレ</a><a href="../about.html">このサイトについて</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumb"><a href="../index.html">トップ</a> ＞ <a href="../index.html#templates">テンプレ</a> ＞ 納品前の2段検品チェックリスト</p>
+<h1>納品前の2段検品チェックリスト</h1>
+<p class="lead">1段目で元メモと1行ずつ照らし合わせ、2段目で会議にいなかった人が手順書だけで作業できるかを試します。どちらかで1つでも「いいえ」があれば直してから渡します。</p>
+<div class="row-buttons">
+<button type="button" class="btn-primary" data-copy="md-source">Markdown でコピー</button>
+<a class="btn-secondary" href="qa-checklist.md" download>Markdown で保存</a>
+<a class="btn-secondary" href="qa-checklist.csv" download>CSV で保存（Excel 用）</a>
+</div>
+<p id="copy-status" class="status" role="status" aria-live="polite"></p>
+<h2>見出しの欄</h2>
+<div class="table-scroll"><table class="meta-table"><tbody><tr><th scope="row">対象の手順書</th><td></td></tr><tr><th scope="row">1段目の確認者</th><td></td></tr><tr><th scope="row">2段目の検証担当者</th><td></td></tr><tr><th scope="row">確認日</th><td></td></tr></tbody></table></div>
+<h2>表（記入例は架空）</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">段</th><th scope="col">No</th><th scope="col">確かめること</th><th scope="col">結果（はい／いいえ）</th><th scope="col">修正内容（いいえのとき）</th></tr></thead><tbody><tr><td>1 原文照合</td><td>1</td><td>元メモの全部の行が、手順・タスク・未決・参考のどれかに入っている</td><td></td><td></td></tr><tr><td>1 原文照合</td><td>2</td><td>日付・金額・数量・社名・人名が元メモと1字も違わない</td><td></td><td></td></tr><tr><td>1 原文照合</td><td>3</td><td>元メモに無い事実・数字・約束を足していない</td><td></td><td></td></tr><tr><td>1 原文照合</td><td>4</td><td>未決のことを、決まったこととして書いていない</td><td></td><td></td></tr><tr><td>1 原文照合</td><td>5</td><td>担当と期限が空の行に「（未定）」と理由がある</td><td></td><td></td></tr><tr><td>2 第三者再現</td><td>6</td><td>会議にいなかった人が、手順書だけで最後まで作業できた</td><td></td><td></td></tr><tr><td>2 第三者再現</td><td>7</td><td>その人が途中で質問した点を、手順書に書き足した</td><td></td><td></td></tr><tr><td>2 第三者再現</td><td>8</td><td>その人が迷った言葉（社内の略語など）に説明を付けた</td><td></td><td></td></tr><tr><td>2 第三者再現</td><td>9</td><td>作業にかかった時間を記録した</td><td></td><td></td></tr></tbody></table></div>
+<h2>書き方の注意</h2>
+<ul><li>2段目は、作った本人ではなく別の人が試します。</li><li>質問が出た所は「分かりにくい所」の印です。答えを口で伝えて終わらせず、手順書に書き足します。</li></ul>
+<pre id="md-source" class="md-source" hidden># 納品前の2段検品チェックリスト
+
+1段目で元メモと1行ずつ照らし合わせ、2段目で会議にいなかった人が手順書だけで作業できるかを試します。どちらかで1つでも「いいえ」があれば直してから渡します。
+
+- 対象の手順書：
+- 1段目の確認者：
+- 2段目の検証担当者：
+- 確認日：
+
+| 段 | No | 確かめること | 結果（はい／いいえ） | 修正内容（いいえのとき） |
+|---|---|---|---|---|
+| 1 原文照合 | 1 | 元メモの全部の行が、手順・タスク・未決・参考のどれかに入っている |  |  |
+| 1 原文照合 | 2 | 日付・金額・数量・社名・人名が元メモと1字も違わない |  |  |
+| 1 原文照合 | 3 | 元メモに無い事実・数字・約束を足していない |  |  |
+| 1 原文照合 | 4 | 未決のことを、決まったこととして書いていない |  |  |
+| 1 原文照合 | 5 | 担当と期限が空の行に「（未定）」と理由がある |  |  |
+| 2 第三者再現 | 6 | 会議にいなかった人が、手順書だけで最後まで作業できた |  |  |
+| 2 第三者再現 | 7 | その人が途中で質問した点を、手順書に書き足した |  |  |
+| 2 第三者再現 | 8 | その人が迷った言葉（社内の略語など）に説明を付けた |  |  |
+| 2 第三者再現 | 9 | 作業にかかった時間を記録した |  |  |
+
+## 書き方の注意
+- 2段目は、作った本人ではなく別の人が試します。
+- 質問が出た所は「分かりにくい所」の印です。答えを口で伝えて終わらせず、手順書に書き足します。
+
+出典: https://andy-lab-tools.pages.dev/templates/qa-checklist.html（2026-12-08 版）
+</pre>
+<aside class="next"><h2 class="h3">メモから自動で表を作るなら</h2>
+<p><a href="../index.html#tool">会議メモ整理ツール</a>にメモを貼ると、この表の元になる「やること・担当・期限・未決」の候補を1文ずつ取り出せます。</p></aside>
+<h2>ほかのテンプレ</h2><ul><li><a href="manual.html">業務マニュアル 標準型</a></li><li><a href="handover.html">引き継ぎタスク表（未決・期限の管理つき）</a></li></ul>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>入力した文章はこのブラウザの中だけで処理し、サーバーや外部の AI には送りません。入力データと Cookie は使いません。匿名のアクセス集計（Cloudflare Web Analytics）のみ行います。</p>
+<p><a href="../about.html">このサイトについて・運営者</a>　最終更新 2026-12-08</p>
+</div></footer>
+<script src="../assets/template.js" defer></script>
+</body>
+</html>

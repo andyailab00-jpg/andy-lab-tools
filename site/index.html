@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src https://cloudflareinsights.com; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>会議メモ整理ツール｜Andy Lab</title>
+<meta name="description" content="会議メモやチャットを貼ると、やること・担当・期限・未決の表に整理し、担当と期限の抜けやあいまいな所を「要確認」と出す無料ツール。入力はブラウザの中だけで処理し、外部に送りません。">
+<link rel="canonical" href="https://andy-lab-tools.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="会議メモ整理ツール｜Andy Lab">
+<meta property="og:title" content="会議メモ整理ツール｜Andy Lab">
+<meta property="og:description" content="会議メモやチャットを貼ると、やること・担当・期限・未決の表に整理し、担当と期限の抜けやあいまいな所を「要確認」と出す無料ツール。入力はブラウザの中だけで処理し、外部に送りません。">
+<meta property="og:url" content="https://andy-lab-tools.pages.dev/">
+<meta property="og:image" content="https://andy-lab-tools.pages.dev/assets/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html">会議メモ整理ツール</a>
+<nav aria-label="サイト内"><a href="index.html#tool">ツール</a><a href="index.html#templates">テンプレ</a><a href="about.html">このサイトについて</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<section class="hero">
+<h1>散らばった会議メモを、<br class="sp">やること・担当・期限・未決の表に。</h1>
+<p class="lead">メモを貼ってボタンを押すと、「誰が・何を・いつまでに」を1行ずつの表にし、担当や期限が抜けている行と、規則で確定できない行に「要確認」と出します。会議のあとに「結局だれがやるんだっけ」と探す時間と、抜け漏れの不安を減らすための道具です。</p>
+<p class="privacy">入力した文章は、このブラウザの中だけで処理します。サーバーや外部の AI には送信しません。　<a href="#order">手順書づくりの依頼について</a></p>
+</section>
+
+<section id="tool" class="tool" aria-labelledby="tool-h">
+<h2 id="tool-h">メモを貼る</h2>
+<div class="row-buttons">
+<button type="button" id="btn-sample" class="btn-secondary">見本の4行を入れる（架空のメモ）</button>
+<button type="button" id="btn-clear" class="btn-text">消す</button>
+</div>
+<label for="memo" class="visually-hidden">会議メモ</label>
+<textarea id="memo" rows="9" maxlength="20000" spellcheck="false" placeholder="例）&#10;・見積書のひな形を佐藤さんが直す、金曜まで&#10;・締め日を変えるか？ → 経理に要確認" data-sample="・見積書のひな形を佐藤さんが直す、金曜まで
+・取引先A社へ打ち合わせ日程の候補を送る（来週火曜まで）
+・田中: 新人向けの手順書を作ります
+・請求の締め日を月末から20日に変えるか？ → 経理に要確認"></textarea>
+<p class="counter"><span id="char-count">0</span> 字（20,000字まで）</p>
+<button type="button" id="btn-run" class="btn-primary">表にする</button>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<details class="limits"><summary>対応している書き方と限界を見る</summary>
+<ul>
+<li>1行に1つの話題が目安です。1行は「。」で文に分けて振り分けます。</li>
+<li>チャットの貼り付けは「田中: 発言」のような書き方に対応します（名前に空白がある・ひらがなの名前・9文字以上の名前は、発言者として認識できません）。</li>
+<li>決まった言い回しで振り分けるだけで、文の意味までは読みません。担当・期限の判定の例は<a href="about.html">このサイトについて</a>にあります。</li>
+</ul>
+</details>
+</section>
+
+<section id="result" class="result" aria-labelledby="result-h" hidden>
+<h2 id="result-h">整理した結果</h2>
+<ul class="summary" id="summary"></ul>
+<p class="note">規則で振り分けた結果です。元のメモと見比べてから使ってください。</p>
+<h3>やること（作業の候補）</h3>
+<div class="table-scroll"><table id="tbl-tasks"><thead><tr><th scope="col">No</th><th scope="col">元メモの行</th><th scope="col">やること</th><th scope="col">担当</th><th scope="col">期限</th><th scope="col">抜け</th></tr></thead><tbody></tbody></table></div>
+<h3>未決のこと</h3>
+<p class="hint">決める人と決める期限は、保存した Markdown の空欄（CSV は「担当」「期限」の列）に書き込んでください。</p>
+<div class="table-scroll"><table id="tbl-open"><thead><tr><th scope="col">No</th><th scope="col">元メモの行</th><th scope="col">未決の内容</th></tr></thead><tbody></tbody></table></div>
+<details id="other-wrap"><summary>振り分けなかった文（<span id="other-count">0</span>件）</summary>
+<ul id="list-other" class="plain"></ul></details>
+<div class="row-buttons">
+<button type="button" id="btn-copy-md" class="btn-secondary">Markdown でコピー</button>
+<button type="button" id="btn-dl-md" class="btn-secondary">Markdown で保存</button>
+<button type="button" id="btn-copy-csv" class="btn-secondary">CSV でコピー</button>
+<button type="button" id="btn-dl-csv" class="btn-secondary">CSV で保存（Excel 用）</button>
+</div>
+<p class="hint">Markdown は記号に「\」を付けて書き出します。貼り付け先によっては URL がリンクになることがあるので、表計算ソフトで使うときは CSV を使ってください。</p>
+<p id="copy-status" class="status" role="status" aria-live="polite"></p>
+
+
+</section>
+
+<aside class="next" id="order" aria-labelledby="next-h">
+<h2 id="next-h" class="h3">表にしたあと、人に渡せる手順書まで仕上げたいとき</h2>
+<p>メモ・文字起こし・チャットの合計1万字まで、1つの業務について「手順書・タスク表・未決一覧」の3点を作ります（手順書は Word か PDF、タスク表と未決一覧は Excel か CSV）。抜けている担当・期限は1行ずつ確かめ、会議にいなかった人が読んで作業できる形にします。</p>
+<ul>
+<li>料金: 10,000円（ココナラで購入）</li>
+<li>初稿: 作業の範囲がメッセージで確定した日から4日</li>
+<li>修正: 範囲内で1回まで料金に含む</li>
+</ul>
+<figure class="sample">
+<a href="assets/coconala7-sample.png"><img src="assets/coconala7-sample-thumb.png" width="640" height="400" alt="架空の会議メモ4行から作った、手順書・タスク表・未決事項の見本（納品物の例）"></a>
+<figcaption>納品物の見本（架空のメモから作成）。元のメモの何行目から作ったかを、手順ごとに残します。</figcaption>
+</figure>
+<div class="row-buttons">
+<a class="btn-primary link-out" href="https://coconala.com/services/4520675" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">ココナラで条件を見て相談する（外部サイト）</a>
+<a class="btn-secondary" href="assets/coconala7-sample.png">納品物の見本を大きく見る</a>
+</div>
+</aside>
+
+
+<section id="templates" class="templates" aria-labelledby="tpl-h">
+<h2 id="tpl-h">無料のテンプレ3枚</h2>
+<p>ブラウザで見て、そのままコピーするか、Markdown・CSV で保存できます。記入例はすべて架空です。</p>
+<ul class="cards"><li><a class="card" href="templates/manual.html"><span class="card-title">業務マニュアル 標準型</span><span class="card-text">手順ごとに「担当」と「できたと分かる状態」を1行で書く型です。元メモの何行目から作ったかを残すので、あとで原文と照らし合わせられます。</span></a></li><li><a class="card" href="templates/handover.html"><span class="card-title">引き継ぎタスク表（未決・期限の管理つき）</span><span class="card-text">担当が替わるときに、やりかけの仕事と「まだ決まっていないこと」を同じ表で渡す型です。状態が「未決」の行には、決める人と決める期限を必ず入れます。</span></a></li><li><a class="card" href="templates/qa-checklist.html"><span class="card-title">納品前の2段検品チェックリスト</span><span class="card-text">1段目で元メモと1行ずつ照らし合わせ、2段目で会議にいなかった人が手順書だけで作業できるかを試します。どちらかで1つでも「いいえ」があれば直してから渡します。</span></a></li></ul>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>入力した文章はこのブラウザの中だけで処理し、サーバーや外部の AI には送りません。入力データと Cookie は使いません。匿名のアクセス集計（Cloudflare Web Analytics）のみ行います。</p>
+<p><a href="about.html">このサイトについて・運営者</a>　最終更新 2026-12-08</p>
+</div></footer>
+<script src="assets/tool.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+# 0トークン（AI は呼ばない）・GitHub の無料枠だけ。
+# push のたび: 公開物の静的検査（禁止語・鍵・個人情報・内部パス・リンク切れ・CSP）
+# 毎朝 JST 07:00（UTC 22:00）: 本番 URL の応答・中身の一致・note の公開データ → 異常のときだけ Issue（同じ題が開いていれば作らない）
+name: site-check-and-brief
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: site-check-and-brief
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 公開物の静的検査
+        run: python tools/check_site.py site
+      - name: 朝の点検（異常のときだけ Issue）
+        if: github.event_name != 'push'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NOTE_CREATOR: ${{ vars.NOTE_CREATOR }}
+        run: python tools/daily_watch.py

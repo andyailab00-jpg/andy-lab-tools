@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src https://cloudflareinsights.com; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>このサイトについて｜会議メモ整理ツール｜Andy Lab</title>
+<meta name="description" content="会議メモ整理ツールの運営者・入力データの扱い・ツールの限界。">
+<link rel="canonical" href="https://andy-lab-tools.pages.dev/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="会議メモ整理ツール｜Andy Lab">
+<meta property="og:title" content="このサイトについて｜会議メモ整理ツール｜Andy Lab">
+<meta property="og:description" content="会議メモ整理ツールの運営者・入力データの扱い・ツールの限界。">
+<meta property="og:url" content="https://andy-lab-tools.pages.dev/about.html">
+<meta property="og:image" content="https://andy-lab-tools.pages.dev/assets/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html">会議メモ整理ツール</a>
+<nav aria-label="サイト内"><a href="index.html#tool">ツール</a><a href="index.html#templates">テンプレ</a><a href="about.html">このサイトについて</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<h1>このサイトについて</h1>
+<h2>運営</h2>
+<p>Andy Lab（アンディ）が個人で運営しています。業務の手順書・タスク表づくりを請け負っています。</p>
+<h2>入力した文章の扱い</h2>
+<ul>
+<li>ツールに貼った文章は、お使いのブラウザの中だけで処理します。サーバー・外部の AI・第三者には送りません。</li>
+<li>ページに Content Security Policy を入れ、このサイトのスクリプトが外部に接続できないようにしています（ココナラへのリンクは、押したときだけ開きます）。このサイトは入力した文章を保存しません（コピー・保存したファイルは、お使いの端末に残ります）。</li>
+<li>入力データと Cookie は使いません。広告も出しません。閲覧数を知るため、匿名のアクセス集計（Cloudflare Web Analytics・Cookie を使わない）のみ行います。集計にツールへ入力した文章は含まれません。</li>
+</ul>
+<h2>ツールの限界</h2>
+<ul>
+<li>1行を「。」で文に分け、決まった言い回しで振り分けています。文の意味は読みません。下は主な例で、すべての書き方を網羅してはいません（細かい規則は、このサイトの <a href="assets/tool.js">assets/tool.js</a> の冒頭に書いてあります）。</li>
+<li>担当の例: 「担当: 佐藤」「佐藤さんが直す」は佐藤を担当にします。「田中: 手順書を作ります」では田中を担当にします（発言者を担当にできるかは、語尾や文中の言い回しで判定します）。「佐藤さんに送る」の佐藤さんは受け手なので担当にしません。「〜と聞いています」「〜らしい」などの伝聞の文は、担当がどう決まっても「伝聞・要確認」と出します。</li>
+<li>期限の例: 「金曜まで」「今週中」「12月末までに」は期限にします。「12/8までの売上」の「12/8まで」は範囲なので期限にしません。期限にできる言葉が2つ以上ある文や、「来週の会議資料」のように会議の日かもしれない日付は「要確認」と出します。書かれた言葉はそのまま出し、日付には直しません。</li>
+<li>「？」「未定」「要確認」などがある文は未決にします。「担当は未定だが金曜までに共有する」のように担当・期限だけが決まっていない作業は、未決と作業の両方に出します。</li>
+<li>規則で拾えない書き方もあります。「要確認」が付いていない行も含めて、結果は元のメモと見比べてからお使いください。</li>
+</ul>
+<h2>テンプレと記入例</h2>
+<p>テンプレの記入例は架空です。実在の会社・人・数字ではありません。業務の中で自由に使って構いません。</p>
+<p><a href="index.html">トップへ戻る</a></p>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>入力した文章はこのブラウザの中だけで処理し、サーバーや外部の AI には送りません。入力データと Cookie は使いません。匿名のアクセス集計（Cloudflare Web Analytics）のみ行います。</p>
+<p><a href="about.html">このサイトについて・運営者</a>　最終更新 2026-12-08</p>
+</div></footer>
+</body>
+</html>
