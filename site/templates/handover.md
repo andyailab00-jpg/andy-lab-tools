@@ -19,4 +19,4 @@
 - 状態は「未着手・進行中・完了・未決」の4つだけにします。
 - 担当や期限が空の行は、空のまま渡さず「（未定）」と書き、未決の欄に理由を書きます。
 
-出典: https://andy-lab-tools.pages.dev/templates/handover.html（2026-12-08 版）
+出典: https://andy-lab-tools.andy-ai-lab-00.workers.dev/templates/handover.html（2026-12-08 版）

@@ -20,4 +20,4 @@
 - 手順は1行に1つの動作だけ書きます。「確認して送る」は2行に分けます。
 - 「元メモの行」が空の手順は、メモに無いことを足していないか確かめます。
 
-出典: https://andy-lab-tools.pages.dev/templates/manual.html（2026-12-08 版）
+出典: https://andy-lab-tools.andy-ai-lab-00.workers.dev/templates/manual.html（2026-12-08 版）

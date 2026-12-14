@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://andy-lab-tools.pages.dev/sitemap.xml
+Sitemap: https://andy-lab-tools.andy-ai-lab-00.workers.dev/sitemap.xml

@@ -1,7 +1,7 @@
 {
- "site_url": "https://andy-lab-tools.pages.dev",
+ "site_url": "https://andy-lab-tools.andy-ai-lab-00.workers.dev",
  "repo": "andyailab00-jpg/andy-lab-tools",
- "live": false,
+ "live": true,
  "allowed_external_links": [
   "https://coconala.com/services/4520675"
  ],

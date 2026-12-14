@@ -23,4 +23,4 @@
 - 2段目は、作った本人ではなく別の人が試します。
 - 質問が出た所は「分かりにくい所」の印です。答えを口で伝えて終わらせず、手順書に書き足します。
 
-出典: https://andy-lab-tools.pages.dev/templates/qa-checklist.html（2026-12-08 版）
+出典: https://andy-lab-tools.andy-ai-lab-00.workers.dev/templates/qa-checklist.html（2026-12-08 版）

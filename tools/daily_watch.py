@@ -2,6 +2,7 @@
 """毎朝の点検（GitHub Actions・0トークン）。異常のときだけ Issue を作る（同じ題が開いていれば作らない）。
 
 設定は site.config.json（site_url・live）と site_manifest.json（合格したビルドの各ページの sha256）。
+live のときは、公開してはいけないファイル（watch_lib.HIDDEN_PATHS）が見えていないか、トップに CSP などが付いているかも見る。
 note の件数は、リポジトリの変数 NOTE_CREATOR があるときだけ公開 API から読む（無ければ未計測）。
 """
 import datetime as dt
@@ -20,15 +21,23 @@ import watch_lib as w  # noqa: E402
 UA = "site-watch/1.0 (+GitHub Actions)"
 
 
-def http_get(url, headers=None, timeout=20):
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def http_get(url, headers=None, timeout=20, with_headers=False, follow=True):
+    """(status, body)。with_headers なら (status, body, 応答ヘッダー)。follow=False なら転送をたどらない（3xx をそのまま返す）。"""
     req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
+    opener = urllib.request.build_opener() if follow else urllib.request.build_opener(_NoRedirect)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.status, r.read().decode("utf-8", "replace")
+        with opener.open(req, timeout=timeout) as r:
+            out = (r.status, r.read().decode("utf-8", "replace"), dict(r.headers.items()))
     except urllib.error.HTTPError as e:
-        return e.code, ""
+        out = (e.code, "", dict(e.headers.items()) if e.headers else {})
     except Exception:
-        return None, ""
+        out = (None, "", {})
+    return out if with_headers else out[:2]
 
 
 def github(method, path, token, payload=None):
@@ -42,19 +51,25 @@ def github(method, path, token, payload=None):
 
 
 def open_issue_titles(repo, token):
-    items = github("GET", f"/repos/{repo}/issues?state=open&labels=site-watch&per_page=100", token) or []
-    return [i.get("title", "") for i in items if "pull_request" not in i]
+    # ラベルでは絞らない（contents: read のトークンでは、新しい Issue のラベルが黙って外されることがある）。題の接頭辞で照合する
+    items = github("GET", f"/repos/{repo}/issues?state=open&per_page=100", token) or []
+    return [i.get("title", "") for i in items if "pull_request" not in i and str(i.get("title", "")).startswith(w.ISSUE_PREFIX)]
 
 
 def main():
     cfg = json.loads((ROOT / "site.config.json").read_text(encoding="utf-8"))
     manifest = json.loads((ROOT / "site_manifest.json").read_text(encoding="utf-8"))
     site_url, live = cfg["site_url"].rstrip("/"), bool(cfg.get("live"))
-    pages = []
+    pages, hidden, heads = [], [], []
     if live:
         for path, sha in manifest["pages"].items():
             status, body = http_get(f"{site_url}/{path}")
             pages.append(w.evaluate_page(path, status, body, sha))
+        for path in w.HIDDEN_PATHS:
+            r = http_get(f"{site_url}/{path}", follow=False)
+            hidden.append(w.evaluate_hidden(path, r[0]))
+        r = http_get(f"{site_url}/", with_headers=True)
+        heads.append(w.evaluate_headers("/", r[0], r[2] if len(r) > 2 else {}))
     creator = os.environ.get("NOTE_CREATOR", "").strip()
     if creator:
         status, body = http_get(f"https://note.com/api/v2/creators/{creator}/contents?kind=note&page=1")
@@ -66,13 +81,13 @@ def main():
     else:
         note = {"articles": w.NA, "likes": w.NA, "why": "NOTE_CREATOR が未設定"}
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d")
-    brief = w.brief_markdown(today, site_url, pages, note)
+    brief = w.brief_markdown(today, site_url, pages, note, hidden, heads)
     print(brief)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as f:
             f.write(brief)
-    alerts = w.alerts_from(pages, live=live)
+    alerts = w.alerts_from(pages, live=live, hidden=hidden, headers=heads)
     token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
     if alerts and token and repo:
         for a in w.to_create(alerts, open_issue_titles(repo, token)):

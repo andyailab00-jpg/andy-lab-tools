@@ -10,8 +10,8 @@ workers_dev = false
 crons = ["30 23 * * *"]
 
 [vars]
-SITE_URL = "https://andy-lab-tools.pages.dev"
+SITE_URL = "https://andy-lab-tools.andy-ai-lab-00.workers.dev"
 GITHUB_REPO = "andyailab00-jpg/andy-lab-tools"
 WORKFLOW_FILE = "site_check_and_brief.yml"
 MAX_AGE_HOURS = "26"
-LIVE = "false"
+LIVE = "true"

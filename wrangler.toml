@@ -1,0 +1,16 @@
+# 本番のサイト（Cloudflare Workers の静的アセット・GitHub の main への push で自動デプロイ）。
+# Worker の名前はダッシュボードの本番 Worker と同じ andy-lab-tools にする（違うと自動デプロイが失敗する）。
+# 見張り（workers_monitor/wrangler.toml）は別の名前 andy-lab-monitor。こちらの名前を見張りに使わない（上書き事故の防止）。
+# 鍵・アカウント・ルートは書かない。公開するのは site/ の中だけ（設定・検査・見張りのファイルは公開されない）。
+name = "andy-lab-tools"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[assets]
+directory = "./site"
+binding = "ASSETS"
+# /about.html を /about へ転送せず、そのまま 200 で返す（sitemap・canonical の URL と同じにする）
+html_handling = "none"
+# 見つからないページは site/404.html を 404 で返す
+not_found_handling = "404-page"

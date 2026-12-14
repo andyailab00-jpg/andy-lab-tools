@@ -75,8 +75,9 @@ export async function run(env, fetchImpl = fetch, now = Date.now()) {
   if (!alerts.length) return { alerts: [], created: [] };
   let openTitles = [];
   try {
-    const r = await gh(env, `/repos/${env.GITHUB_REPO}/issues?state=open&labels=monitor&per_page=100`, {}, fetchImpl);
-    if (r.ok) openTitles = (await r.json()).map((i) => i.title);
+    // ラベルでは絞らない（ラベルが付かなかった Issue も同じ題なら二重に作らない）。題の接頭辞で照合する
+    const r = await gh(env, `/repos/${env.GITHUB_REPO}/issues?state=open&per_page=100`, {}, fetchImpl);
+    if (r.ok) openTitles = (await r.json()).filter((i) => !i.pull_request && String(i.title || "").startsWith(PREFIX)).map((i) => i.title);
     else return { alerts, created: [], error: `issues ${r.status}` };   // 開いている Issue が読めないときは作らない（二重起票の防止）
   } catch (e) {
     return { alerts, created: [], error: "issues の読み取りに失敗" };
