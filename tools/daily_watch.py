@@ -28,7 +28,9 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def http_get(url, headers=None, timeout=20, with_headers=False, follow=True):
     """(status, body)。with_headers なら (status, body, 応答ヘッダー)。follow=False なら転送をたどらない（3xx をそのまま返す）。"""
-    req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
+    # ブラウザの移動と同じ見出し（Cloudflare は移動の要求だけ別の道を通す。これが無いと / の 404 を見落とす）
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Sec-Fetch-Mode": "navigate", "Sec-Fetch-Dest": "document",
+                                               "Accept": "text/html,application/xhtml+xml,*/*;q=0.8", **(headers or {})})
     opener = urllib.request.build_opener() if follow else urllib.request.build_opener(_NoRedirect)
     try:
         with opener.open(req, timeout=timeout) as r:

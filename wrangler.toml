@@ -5,6 +5,9 @@
 name = "andy-lab-tools"
 main = "worker/index.js"
 compatibility_date = "2026-12-01"
+# 指示149: 2025-04-01 以降の互換日では、ブラウザの移動（Sec-Fetch-Mode: navigate）が Worker を通らず、
+# ファイルの無い "/" や "/play/yure/" が 404.html になっていた。この旗で従来どおり「ファイルが無いときだけ Worker」に戻す
+compatibility_flags = ["assets_navigation_has_no_effect"]
 workers_dev = true
 
 [assets]
