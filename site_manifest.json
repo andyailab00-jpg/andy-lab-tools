@@ -1,10 +1,11 @@
 {
- "site_sha256": "80cebdf7708293c9c4b3e6ce2b3dbb875af6df4014eead875aae79a404d5ddd3",
+ "site_sha256": "56e1592c9ae220daac4358efef2903878eeb15fa7859470a049b973d432e457e",
  "pages": {
-  "about.html": "5fe6e098ca01afb4cba1b63eeed956889ac1ead8b6fe65b2d6b643582fb66a29",
-  "index.html": "d6ff9751716430d8114ce274749317557e93e240b437932e0885a27ea94f583f",
-  "templates/handover.html": "c7006be4466a47b053080440807ee1812267105603dba7da11fc1bc20553bfee",
-  "templates/manual.html": "a7cc3ddafa18644e0fe677d3b64ce2b1bff87276fcc3809f524a4ed34ffd1673",
-  "templates/qa-checklist.html": "67d4e15b2970dd40e37eec52acadd119f809e4e629ecf0d0bb1243c67e4cc728"
+  "about.html": "16bab7a6768d9ef18717d5912e395ed261f63d5a0c7e87f5f024a1ad6b6ab51d",
+  "index.html": "ebb23535bfe5f6bb7eb27ee428c9cd3e11cafaec5189f76fb406914006a390ea",
+  "play/yure/index.html": "2d1c9d9a256c6c7c2356b53bce3ed2f1b75128965c2703bed243bb0e7847a506",
+  "templates/handover.html": "0b07ee20efdc0ef703f747672caa672fc5e7b4c0ecba02902c76ea05aff7b98c",
+  "templates/manual.html": "16078b0c392529c03db266397b1be9f6a3e257bc2fae3c1e78c73269ee2c98bf",
+  "templates/qa-checklist.html": "2b2e8bb0f2aea3727ac97297762ddba0d579206394c0728f3bd1d7aabc83ab5a"
  }
 }

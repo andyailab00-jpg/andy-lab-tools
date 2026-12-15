@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src https://cloudflareinsights.com; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>表記ゆれ見抜き60秒チャレンジ｜Andy Lab</title>
+<meta name="description" content="基準と同じ会社（同じ日付）を1つタップ。全10問・60秒。㈱・(株)・全角半角・空白・日付の書き方を見抜く、名簿の確認の腕試し。社名はすべて架空。">
+<link rel="canonical" href="https://andy-lab-tools.andy-ai-lab-00.workers.dev/play/yure/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Andy Lab">
+<meta property="og:title" content="表記ゆれ見抜き60秒チャレンジ｜Andy Lab">
+<meta property="og:description" content="基準と同じ会社（同じ日付）を1つタップ。全10問・60秒。㈱・(株)・全角半角・空白・日付の書き方を見抜く、名簿の確認の腕試し。社名はすべて架空。">
+<meta property="og:url" content="https://andy-lab-tools.andy-ai-lab-00.workers.dev/play/yure/index.html">
+<meta property="og:image" content="https://andy-lab-tools.andy-ai-lab-00.workers.dev/play/yure/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../../index.html">会議メモ整理ツール</a>
+<nav aria-label="サイト内"><a href="../../index.html#tool">ツール</a><a href="../../index.html#templates">テンプレ</a><a href="../../about.html">このサイトについて</a></nav>
+</div></header>
+<main id="main" class="wrap yg">
+<h1>表記ゆれ見抜き60秒チャレンジ</h1>
+<p class="yg-rule"><strong>基準</strong>と同じものを1つタップ。</p>
+<section id="yg-play" class="yg-play" aria-label="ゲーム">
+<p id="yg-mode" class="yg-mode">今日の10問</p>
+<div class="yg-top">
+<span id="yg-qno" class="yg-qno">1 / 10問</span>
+<span id="yg-score" class="yg-score">正解 0</span>
+<div id="yg-timebox" class="yg-timebox"><span class="visually-hidden">残り時間</span><span id="yg-time" class="yg-time">60.0</span><span>秒</span>
+<progress id="yg-bar" class="yg-bar" max="60" value="60">残り時間</progress></div>
+</div>
+<p id="yg-status" class="yg-status" role="status">最初のタップで計時が始まります</p>
+<div class="yg-basebox"><span id="yg-baseLabel" class="yg-base-label">基準の社名</span><p id="yg-base" class="yg-base" tabindex="-1">読み込み中…</p></div>
+<p id="yg-ask" class="yg-ask">同じ会社はどれ？</p>
+<div id="yg-grid" class="yg-grid" role="group" aria-label="候補"></div>
+<p id="yg-feedback" class="yg-feedback" role="status" aria-live="polite"></p>
+<div class="yg-tools"><button id="yg-sound" type="button" class="btn-text" aria-pressed="false">効果音: オフ</button></div>
+</section>
+<section id="yg-result" class="yg-result" hidden aria-labelledby="yg-rHead">
+<h2 id="yg-rHead" tabindex="-1">結果</h2>
+<p class="yg-big"><span id="yg-rScore">0 / 10</span><span class="yg-unit">問正解</span></p>
+<p id="yg-rRank" class="yg-rank"></p>
+<p id="yg-rDetail" class="yg-detail"></p>
+<p id="yg-rGrid" class="yg-grid-emoji" aria-label="各問の結果（緑は正解・赤はまちがい・白は未回答）"></p>
+<h3>あなたの見落とし</h3>
+<p id="yg-weakSum" class="yg-weak-sum"></p>
+<ul id="yg-weak"></ul>
+<section class="yg-offer" aria-labelledby="yg-offerH">
+<h3 id="yg-offerH">実務の名簿でも、同じ見落としが起きます</h3>
+<p id="yg-offerEx" class="yg-offer-ex"></p>
+<p>k2（表記ゆれ・名寄せ・納品前検査ツール）は、㈱・(株)・全角半角・空白・日付の書き方などをそろえ、元の値とそろえた値を並べて見せる道具です。ブラウザで開くだけで、データは外へ送りません。</p>
+<p class="yg-seller">Andy Lab（運営者アンディ）が BOOTH で販売している自社商品の案内です。</p>
+<div class="row-buttons"><a class="btn-primary" href="https://booth.pm/ja/items/9269377" rel="noopener noreferrer" referrerpolicy="no-referrer">自分の名簿で試す｜先頭50行まで無料</a><a class="btn-secondary" href="https://booth.pm/ja/items/9269325" rel="noopener noreferrer" referrerpolicy="no-referrer">有料版の機能を見る｜2,980円</a></div>
+<p class="note">同じ名前の別の会社もあります。取引先として同じかどうかは、最後に法人番号などで人が確かめてください。</p>
+</section>
+<div class="row-buttons"><button id="yg-share" type="button" class="btn-primary">結果をシェア</button><button id="yg-copy" type="button" class="btn-secondary">結果をコピー</button></div>
+<p id="yg-copied" class="note" role="status"></p>
+<details class="yg-share-box"><summary>シェアする文を見る（答えは含みません）</summary>
+<label class="note" for="yg-shareText">シェアする文</label>
+<textarea id="yg-shareText" class="yg-share-text" readonly rows="4"></textarea>
+</details>
+<div class="row-buttons"><button id="yg-again" type="button" class="btn-secondary">練習する（別の10問）</button><button id="yg-daily" type="button" class="btn-secondary">今日の10問をもう一度</button></div>
+<details class="yg-review-box"><summary>全10問の答え</summary><ol id="yg-review"></ol></details>
+</section>
+<details id="rules" class="yg-rules"><summary>このゲームの判定のきまり</summary>
+<ul>
+<li>同じ物として扱う: 「株式会社・㈱・(株)・（株）」の書き方／空白（半角・全角）の有無／全角と半角（カナ・英字・数字）／日付の書き方（西暦・令和・スラッシュ・ハイフン・ドット）。令和は2019年5月1日から（令和2年＝2020年）。</li>
+<li>別の物として扱う: 会社の種類（株式会社と有限会社・合同会社）／名前の1字ちがい（濁点を含む）／業種の名前（商事と商会など）／言葉の付け足し／日付の年・月・日のちがい。</li>
+<li>このきまりはゲームのためのものです。実務では、前株と後株、支店名、同じ名前の別の会社などもあるので、最後は人が確かめてください。</li>
+</ul>
+</details>
+<p class="note">社名と日付はすべて架空です。遊んだ結果はブラウザの外へ送らず、保存もしません。<a href="../../about.html">このサイトについて</a></p>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>入力した文章はこのブラウザの中だけで処理し、サーバーや外部の AI には送りません。入力データと Cookie は使いません。アクセス集計のタグは、まだ入れていません（入れたら、ここと「このサイトについて」に書きます）。</p>
+<p><a href="../../about.html">このサイトについて・運営者</a>　最終更新 2026-12-08</p>
+</div></footer>
+<script src="game.js" defer></script>
+</body>
+</html>

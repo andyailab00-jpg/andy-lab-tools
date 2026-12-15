@@ -38,6 +38,20 @@ def mask(s):
     return f"{s[:4]}…(長さ{len(s)})"
 
 
+BEACON_SRC = "https://static.cloudflareinsights.com/beacon.min.js"
+
+
+def beacon_ok(a):
+    """許す外部の script は Cloudflare Web Analytics の beacon だけ（data-cf-beacon が token 1つの JSON・32桁の16進）。"""
+    if a.get("src") != BEACON_SRC:
+        return False
+    try:
+        d = json.loads(a.get("data-cf-beacon") or "")
+    except ValueError:
+        return False
+    return isinstance(d, dict) and set(d) == {"token"} and bool(re.fullmatch(r"[0-9a-f]{32}", str(d["token"])))
+
+
 class Doc(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -109,7 +123,8 @@ def check(site):
                     if tg == "a" and v not in ALLOWED_LINKS:
                         fails.append(f"{rel}: 許可していない外部リンク")
                     if tg in ("script", "img", "iframe", "embed", "object", "source"):
-                        fails.append(f"{rel}: 外部の読み込み <{tg}>")
+                        if not (tg == "script" and attr == "src" and beacon_ok(a)):
+                            fails.append(f"{rel}: 外部の読み込み <{tg}>")
                     continue
                 if v.startswith(("mailto:", "data:", "blob:", "javascript:")):
                     if v.startswith("javascript:"):

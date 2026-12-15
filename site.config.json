@@ -3,6 +3,8 @@
  "repo": "andyailab00-jpg/andy-lab-tools",
  "live": true,
  "allowed_external_links": [
+  "https://booth.pm/ja/items/9269325",
+  "https://booth.pm/ja/items/9269377",
   "https://coconala.com/services/4520675"
  ],
  "note": "live が false の間は、朝の点検も Workers も公開サイトの応答を見ない（公開前に Issue が出ないように）"

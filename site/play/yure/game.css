@@ -1,0 +1,96 @@
+/* 表記ゆれ見抜き60秒チャレンジ（サイトの style.css の上に重ねる・320px から） */
+.yg h1 { margin-top: 20px; margin-bottom: 8px; font-size: 24px; }
+.yg-rule { font-size: 16px; margin-bottom: 12px; }
+.yg-play, .yg-result { border: 1px solid var(--line-light); border-radius: 12px; padding: 14px; background: var(--bg); }
+.yg-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 15px; }
+.yg-qno { font-weight: 700; }
+.yg-score { color: var(--text-sub); }
+.yg-timebox { margin-left: auto; display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.yg-time { font-size: 22px; font-weight: 700; min-width: 3.2em; text-align: right; }
+.yg-bar { width: 84px; height: 10px; }
+.yg-timebox.is-low .yg-time { color: var(--warn-text); }
+.yg-status { min-height: 1.5em; margin: 4px 0 0; color: var(--key); font-size: 15px; font-weight: 700; }
+.yg-basebox { margin: 10px 0 6px; padding: 10px 12px; border-left: 6px solid var(--key); background: var(--bg-sub); border-radius: 6px; }
+.yg-base-label { display: block; font-size: 13px; color: var(--text-sub); }
+.yg-base { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.4; word-break: break-all; }
+.yg-base:focus { outline: none; }
+.yg-ask { margin: 10px 0 8px; font-size: 18px; font-weight: 700; }
+.yg-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.yg-card {
+  position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 10px 12px;
+  text-align: left; font-size: 19px; line-height: 1.35; color: var(--text); background: var(--bg);
+  border: 2px solid var(--line); border-radius: 10px; word-break: break-all; touch-action: manipulation;
+}
+.yg-card:hover:not(:disabled) { border-color: var(--key); background: #f5f6ff; }
+.yg-card:active:not(:disabled) { transform: scale(0.99); }
+.yg-card:disabled { cursor: default; color: var(--text); opacity: 1; }
+.yg-num {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px;
+  border-radius: 50%; background: var(--bg-sub); color: var(--text-sub); font-size: 14px; font-weight: 700;
+}
+.yg-txt { flex: 1 1 auto; min-width: 0; }
+.yg-mark { flex: 0 0 4.6em; text-align: right; font-size: 14px; font-weight: 700; } /* 判定の文字の場所を先に取る（答えた後に候補の高さが変わらない） */
+.yg-card.is-ok { border-color: #1d6b35; background: #e9f6ee; }
+.yg-card.is-ok .yg-mark { color: #1d6b35; }
+.yg-card.is-ok .yg-mark::before { content: "◯ "; }
+.yg-card.is-ng { border-color: var(--warn-text); background: var(--warn-bg); }
+.yg-card.is-ng .yg-mark { color: var(--warn-text); }
+.yg-card.is-ng .yg-mark::before { content: "✕ "; }
+.yg-feedback { min-height: 3.2em; margin: 10px 0 0; font-size: 16px; font-weight: 700; }
+.yg-feedback.is-ok { color: #1d6b35; }
+.yg-feedback.is-ng { color: var(--warn-text); }
+.yg-tools { display: flex; justify-content: flex-end; }
+.yg-tools .btn-text { min-height: 40px; padding: 6px 10px; font-size: 14px; background: none; border: 1px solid var(--line-light); color: var(--text-sub); }
+
+.yg-result h2 { margin-top: 0; }
+.yg-big { margin: 0; font-size: 44px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.yg-unit { font-size: 18px; margin-left: 6px; }
+.yg-rank { margin: 4px 0; font-size: 20px; font-weight: 700; color: var(--key); }
+.yg-detail { color: var(--text-sub); font-size: 15px; margin-bottom: 4px; }
+.yg-grid-emoji { font-size: 24px; letter-spacing: 2px; margin: 4px 0 8px; word-break: break-all; }
+.yg-share-text { min-height: 96px; font-size: 14px; }
+.yg-offer { margin: 20px 0 12px; padding: 14px; border: 2px solid var(--key); border-radius: 12px; background: #f5f6ff; }
+.yg-offer h3 { margin-top: 0; }
+.yg-seller { font-size: 14px; color: var(--text-sub); margin-bottom: 4px; }
+.yg-offer .row-buttons a { justify-content: center; text-align: center; }
+.yg-review-box summary, .yg-rules summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.yg-review-box ol { padding-left: 1.4em; }
+.yg-review-box li { margin-bottom: 8px; }
+.yg-rv-q { display: block; font-weight: 700; }
+.yg-rv-line { display: block; font-size: 15px; word-break: break-all; }
+.yg-rules { margin: 16px 0; }
+.yg-rules ul { font-size: 15px; }
+
+.shake { animation: yg-shake 0.28s linear; }
+@keyframes yg-shake { 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+@media (prefers-reduced-motion: reduce) { .shake { animation: none; } .yg-card:active:not(:disabled) { transform: none; } }
+/* スマホ: 開いた最初の画面で基準と3つの候補まで見えるように詰める（このページだけ） */
+@media (max-width: 639px) {
+  .site-header .wrap { padding-top: 6px; padding-bottom: 6px; gap: 2px 16px; }
+  .site-header .brand { font-size: 15px; }
+  .site-header nav { font-size: 14px; gap: 2px 14px; }
+  .yg h1 { font-size: 18px; margin: 10px 0 4px; letter-spacing: 0; }
+  .yg-rule { font-size: 14px; line-height: 1.5; margin-bottom: 8px; }
+  .yg-play, .yg-result { padding: 10px; }
+  .yg-top { font-size: 14px; }
+  .yg-time { font-size: 20px; }
+  .yg-status { font-size: 14px; margin-top: 0; }
+  .yg-basebox { margin: 6px 0 4px; padding: 6px 10px; }
+  .yg-base { font-size: 19px; }
+  .yg-ask { margin: 6px 0; font-size: 17px; }
+  .yg-grid { gap: 8px; }
+  .yg-card { min-height: 50px; padding: 8px 10px; font-size: 17px; }
+  .yg-feedback { min-height: 2.6em; font-size: 15px; margin-top: 6px; }
+}
+@media (min-width: 640px) {
+  .yg h1 { font-size: 28px; }
+  .yg-grid { grid-template-columns: 1fr 1fr; }
+  .yg-play, .yg-result { padding: 20px 24px; }
+  .yg-bar { width: 160px; }
+}
+
+.yg-mode { margin: 0 0 4px; font-size: 14px; color: var(--text-sub); }
+.yg-weak-sum { font-weight: 700; margin-bottom: 4px; }
+.yg-weak-note { font-size: 14px; color: var(--text-sub); }
+.yg-offer-ex { font-weight: 700; }
+.yg-share-box summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--text-sub); }
